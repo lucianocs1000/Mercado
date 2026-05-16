@@ -1,0 +1,69 @@
+﻿@model IEnumerable<Mercado.Models.Loja>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Lojas</h2>
+
+<p>
+    @Html.ActionLink("Novo Cadastro", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Bairros.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Cidades.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Regioes.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Address)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Phone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Logo)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Bairros.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Cidades.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Regioes.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Address)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Phone)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Logo)
+        </td>
+        <td>
+            @Html.ActionLink("Editar", "Edit", new { id=item.LojaId }, new { @class = "btn btn-primary" }) |
+            @Html.ActionLink("Detalhes", "Details", new { id=item.LojaId }, new { @class = "btn btn-warning" }) |
+            @Html.ActionLink("Excluir", "Delete", new { id=item.LojaId }, new { @class = "btn btn-danger" })
+        </td>
+    </tr>
+}
+
+</table>
